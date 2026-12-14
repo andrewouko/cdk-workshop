@@ -1,15 +1,12 @@
-# Welcome to your CDK TypeScript project
+# CDK workshop
 
-You should explore the contents of this project. It demonstrates a CDK app with an instance of a stack (`CdkWorkshopStack`)
-which contains an Amazon SQS queue that is subscribed to an Amazon SNS topic.
+My working copy of the [AWS CDK workshop](https://cdkworkshop.com/) in TypeScript: a Lambda behind API Gateway, a reusable piece that counts hits per page in DynamoDB, and a pipeline that deploys it.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+- [`lib/hitcounter.ts`](lib/hitcounter.ts): the reusable hit counter, tested in [`test/hitcounter.test.ts`](test/hitcounter.test.ts)
+- [`lib/pipeline-stack.ts`](lib/pipeline-stack.ts): the deployment pipeline
 
-## Useful commands
-
-* `npm run build`   compile typescript to js
-* `npm run watch`   watch for changes and compile
-* `npm run test`    perform the jest unit tests
-* `cdk deploy`      deploy this stack to your default AWS account/region
-* `cdk diff`        compare deployed stack with current state
-* `cdk synth`       emits the synthesized CloudFormation template
+```bash
+npm install
+npm test
+npx cdk synth
+```
